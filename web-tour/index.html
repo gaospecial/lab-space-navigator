@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4F 实验室 3D 空间导览 · Lab Space Navigator</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-container"></div>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay">
+        <div class="loader-card">
+          <div class="spinner"></div>
+          <div class="loader-title">正在加载 C401 三维场景...</div>
+          <div id="loading-progress" class="loader-sub">0%</div>
+        </div>
+      </div>
+
+      <!-- Top Header -->
+      <header class="hud-header">
+        <div class="brand">
+          <span id="room-badge" class="badge">C401</span>
+          <div>
+            <h1 id="room-title">C401 实验室 3D 导览</h1>
+            <p id="mode-subtitle">定点导览模式 · 拖拽旋转 / 滚轮缩放 / 点击热点查看详情</p>
+          </div>
+          <div class="room-switch" role="group" aria-label="切换房间">
+            <button data-room="ALL" class="room-btn">总览</button>
+            <button data-room="C401" class="room-btn active">C401</button>
+            <button data-room="D409" class="room-btn">D409</button>
+            <button data-room="D406" class="room-btn">D406</button>
+          </div>
+        </div>
+
+        <div class="mode-switch">
+          <button id="btn-mode-tour" class="mode-btn active" title="鸟瞰与定点导览">
+            定点导览
+          </button>
+          <button id="btn-mode-walk" class="mode-btn" title="第一人称自由漫游">
+            第一人称漫游
+          </button>
+          <button id="btn-toggle-ceiling" class="icon-btn" title="显示/隐藏天花板">
+            隐藏吊顶
+          </button>
+          <button id="btn-toggle-hotspots" class="icon-btn active" title="显示/隐藏空间标注">
+            标注
+          </button>
+          <button id="btn-toggle-storage-labels" class="icon-btn" title="显示/隐藏储物编号标签">
+            储物编号
+          </button>
+        </div>
+      </header>
+
+      <!-- Left Tour & Storage Panel -->
+      <aside id="tour-panel" class="hud-panel">
+        <div class="panel-tabs">
+          <button id="tab-waypoints" class="tab-btn active">导览点位</button>
+          <button id="tab-storage" class="tab-btn">储物找物</button>
+        </div>
+
+        <div id="pane-waypoints">
+          <div class="panel-header">
+            <span id="waypoint-count-label">预设视角 (6)</span>
+            <button id="btn-auto-tour" class="mini-btn">自动巡游</button>
+          </div>
+          <ul id="waypoint-list" class="waypoint-list"></ul>
+        </div>
+
+        <div id="pane-storage" class="hidden">
+          <div class="search-box">
+            <input
+              id="storage-search"
+              type="text"
+              placeholder="搜编号(B-D1)或物品(烧杯)..."
+              autocomplete="off"
+            />
+          </div>
+          <ul id="storage-list" class="storage-list"></ul>
+        </div>
+      </aside>
+
+      <!-- Info Card for Selected Hotspot / Waypoint -->
+      <section id="info-card" class="info-card hidden">
+        <button id="btn-close-info" class="close-btn" aria-label="关闭">×</button>
+        <div id="info-tag" class="info-tag">区域介绍</div>
+        <h2 id="info-title">标题</h2>
+        <p id="info-desc">描述内容</p>
+      </section>
+
+      <!-- Walkthrough Controls Hint -->
+      <div id="walk-hud" class="walk-hud hidden">
+        <div class="walk-keys">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键 移动</span>
+          <span><kbd>鼠标拖拽</kbd> 环顾四周</span>
+          <span><kbd>Shift</kbd> 加速</span>
+        </div>
+        <div class="walk-dpad">
+          <button data-dir="forward" class="dpad-btn">▲</button>
+          <div class="dpad-row">
+            <button data-dir="left" class="dpad-btn">◀</button>
+            <button data-dir="backward" class="dpad-btn">▼</button>
+            <button data-dir="right" class="dpad-btn">▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Controls -->
+      <footer class="hud-footer">
+        <button id="btn-prev-stop" class="nav-btn">← 上一点</button>
+        <span id="current-stop-label" class="stop-indicator">1 / 6 · 全景俯瞰</span>
+        <button id="btn-next-stop" class="nav-btn">下一点 →</button>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
